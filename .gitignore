@@ -1,0 +1,16 @@
+# Comments start with #
+
+# Ignore files
+file.txt
+
+# Ignore folders
+node_modules/
+bin/
+obj/
+
+# Ignore file types
+*.log
+*.tmp
+
+# Negation (do NOT ignore this)
+!important.log
