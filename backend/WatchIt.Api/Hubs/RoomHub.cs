@@ -35,17 +35,33 @@ public sealed class RoomHub(InMemoryRoomStore store) : Hub
         await Clients.OthersInGroup(roomCode).SendAsync("ParticipantJoined", Context.ConnectionId, role);
     }
 
-    public async Task RelayTo(string roomCode, string targetConnectionId, string eventName, string payload)
-    {
-        roomCode = roomCode.Trim().ToUpperInvariant();
-        if (!store.TryGetRoom(roomCode, out var room) || room is null) {
-            throw new HubException("Room not found.");
-        }
 
-        // We will use this to relay WebRTC messages later:
-        // eventName = "ReceiveOffer" / "ReceiveAnswer" / "ReceiveIceCandidate"
+
+    public async Task RelayTo(string roomCode, string targetConnectionId, string eventName, object payload) {
+        roomCode = roomCode.Trim().ToUpperInvariant();
+
+        if (!store.TryGetRoom(roomCode, out _))
+            throw new HubException("Room not found.");
+
+        if (string.IsNullOrWhiteSpace(targetConnectionId))
+            throw new HubException("Missing targetConnectionId.");
+
+        if (string.IsNullOrWhiteSpace(eventName))
+            throw new HubException("Missing eventName.");
+
         await Clients.Client(targetConnectionId).SendAsync(eventName, Context.ConnectionId, payload);
     }
+    // public async Task RelayTo(string roomCode, string targetConnectionId, string eventName, object payload)
+    // {
+    //     roomCode = roomCode.Trim().ToUpperInvariant();
+    //     if (!store.TryGetRoom(roomCode, out var room) || room is null) {
+    //         throw new HubException("Room not found.");
+    //     }
+
+    //     // We will use this to relay WebRTC messages later:
+    //     // eventName = "ReceiveOffer" / "ReceiveAnswer" / "ReceiveIceCandidate"
+    //     await Clients.Client(targetConnectionId).SendAsync(eventName, Context.ConnectionId, payload);
+    // }
 
     public override async Task OnDisconnectedAsync(Exception? exception)
     {
