@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watch It</title>
+  </head>
+  <body>
+    <h1>Watch It</h1>
+
+    <section>
+      <h2>Create Room (Host)</h2>
+      <button id="createRoomBtn">Create Room</button>
+      <div id="hostInfo"></div>
+    </section>
+
+    <section>
+      <h2>Join Room (Viewer)</h2>
+      <input id="roomCodeInput" placeholder="Enter room code" />
+      <input id="nameInput" placeholder="Display name" />
+      <button id="joinRoomBtn">Join</button>
+      <div id="viewerInfo"></div>
+    </section>
+
+    <section>
+      <h2>SignalR</h2>
+      <button id="connectBtn">Connect SignalR</button>
+      <div id="log"></div>
+    </section>
+
+    <section>
+      <h2>Host Controls</h2>
+      <button id="shareBtn">Share Screen</button>
+    </section>
+
+    <section>
+      <h2>Viewer</h2>
+      <video id="remoteVideo" autoplay playsinline controls></video>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
